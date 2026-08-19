@@ -11,6 +11,7 @@ try:
     D_armadura = float(input("Quantos de armadura o dragão tem: "))
     
     pocoes = 5
+    turnos_defesa = 0
     
     while H_vida > 0 and D_vida > 0:
         print(f"\n--- SEU STATUS ---")
@@ -33,7 +34,8 @@ try:
             D_vida = D_vida - H_dano
             
         elif acao == "2":
-            print("Você ergue seu escudo para se defender do próximo ataque!")
+            turno_defesa = 3
+            print("Você ergue seu escudo para se defender! + 40% de armaduras bonus pelos proximos 3 turnos!")
             
         elif acao == "3":
             if pocoes > 0:
@@ -58,6 +60,10 @@ try:
             dano_bruto = random.randint(200, 1100)
             porcentagem_defesa = H_armadura * 0.1
             
+            if turnos_defesa > 0:
+                porcentagem_defesa += 40 
+                print(f"🛡️ DEFESA ATIVA! Bônus de +40% aplicado!")
+            
             if porcentagem_defesa > 80:
                 porcentagem_defesa = 80
                 
@@ -67,10 +73,12 @@ try:
             H_vida = H_vida - dano_efetivo
             
             print(f"🔥 O dragão bafo-de-fogo atacou e causou {dano_bruto} de dano bruto!")
-            print(f"🛡️ Sua armadura bloqueou {porcentagem_defesa:.1f}% ({dano_bloqueado:.2f} de dano amortecido).")
             print(f"💔 Você tomou {dano_efetivo:.2f} de dano efetivo!")
             
-    # FIM DA BATALHA (Fora do while)
+        if turnos_defesa > 0:
+            turnos_defesa -= 1
+            
+    
     print("\n" + "="*40)
     if H_vida > 0:
         tesouro = random.randint(1000, 5000)
